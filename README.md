@@ -1,6 +1,6 @@
 # sample_laravel
 
-#環境構築 (Docker)
+## 環境構築 (Docker)
 
 1. .envファイルを作成する
     cp .env.example .env
@@ -22,3 +22,8 @@
 
 6. 疎通確認
     http://localhost にアクセスして確認する
+
+## キャッシュをクリアする方法
+```
+./vendor/bin/sail artisan config:clear && ./vendor/bin/sail artisan cache:clear && ./vendor/bin/sail artisan view:clear
+```
