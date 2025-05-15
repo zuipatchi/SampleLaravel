@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Task;
+use App\Models\Category;
+
 use Illuminate\Http\Request;
 
 class TaskController extends Controller
@@ -17,11 +19,12 @@ class TaskController extends Controller
     }
 
     /**
-     * 作成フォーム
+     * 新規作成フォーム
      */
     public function create()
     {
-        return view('tasks.create');
+        $categories = Category::all();
+        return view('tasks.create', compact('categories'));
     }
 
     /**
@@ -31,6 +34,7 @@ class TaskController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         Task::create($data);
@@ -51,7 +55,8 @@ class TaskController extends Controller
      */
     public function edit(Task $task)
     {
-        return view('tasks.edit', compact('task'));
+        $categories = Category::all();
+        return view('tasks.edit', compact('task', 'categories'));
     }
 
     /**
@@ -61,6 +66,7 @@ class TaskController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
         ]);
 
         $task->update($data);

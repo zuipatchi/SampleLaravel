@@ -4,6 +4,9 @@
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ $task->name }}
         </h2>
+        <p>
+            カテゴリ: {{ $task->category->name ?? '未設定' }}
+        </p>
     </x-slot>
 
     <div class="container mx-auto max-w-lg py-6">
