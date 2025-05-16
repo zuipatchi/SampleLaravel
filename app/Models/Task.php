@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
+    protected $table = 'trn_task';
     protected $fillable = ['name', 'category_id'];
     
     public function category()
