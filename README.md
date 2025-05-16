@@ -3,27 +3,33 @@
 ## 環境構築 (Docker)
 
 1. .envファイルを作成する
-    cp .env.example .env
 
-2. PHPパッケージのインストール
-    composer install
+```
+# cp .env.example .env
+```
 
-5. Dockerコンテナを起動
-    ./vendor/bin/sail up -d
+2. Dockerコンテナを起動
 
-4. NPMパッケージのインストール    
-    ./vendor/bin/sail npm install
+```
+# docker compose up
+```
 
-3. アプリキーを生成
-    ./vendor/bin/sail artisan key:generate
+初回起動の場合、composer, nodeパッケージは自動にインストールされる。
+DBも自動にマイグレーションが実行される。
 
-4. データベースのマイグレージョン
-    ./vendor/bin/sail artisan migrate
+3. `package.json`が更新された場合、以下のようにパッケージをインストールする。
 
-6. 疎通確認
+```
+# docker compose exec web bash
+/var/www/html # npm install
+```
+
+4. 疎通確認
     http://localhost にアクセスして確認する
 
 ## キャッシュをクリアする方法
+
 ```
-./vendor/bin/sail artisan config:clear && ./vendor/bin/sail artisan cache:clear && ./vendor/bin/sail artisan view:clear
+# docker compose exec web bash
+/var/www/html # php artisan config:clear && php artisan cache:clear && php artisan view:clear
 ```
