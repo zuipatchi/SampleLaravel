@@ -16,6 +16,14 @@ return new class extends Migration
             $table->string('name');
             $table->timestamps();
         });
+
+        // 初期データをインサート
+        DB::table('categories')->insert([
+        ['name' => '勉強'],
+        ['name' => '趣味'],
+        ['name' => '仕事'],
+        ['name' => 'その他'],
+        ]);
     }
 
     /**

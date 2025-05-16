@@ -7,6 +7,12 @@
         <p>
             カテゴリ: {{ $task->category->name ?? '未設定' }}
         </p>
+        <p>
+            手順： {{ $task->detail->procedure ?? '未設定' }}
+        </p>
+        <p>
+            備考： {{ $task->detail->comment ?? '未設定' }}
+        </p>
     </x-slot>
 
     <div class="container mx-auto max-w-lg py-6">

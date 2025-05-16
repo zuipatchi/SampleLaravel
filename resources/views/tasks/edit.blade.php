@@ -37,6 +37,30 @@
                 <x-input-error :messages="$errors->get('category_id')" class="mt-1" />
             </div>
 
+            {{-- 手順を編集 --}}
+            <div class="mb-4">
+                <label for="procedure" class="block">名前</label>
+                <textarea
+                    id="procedure"
+                    name="procedure"
+                    class="w-full border px-2 py-1"
+                    rows="6"
+                >{{ old('procedure') }}</textarea>
+                <x-input-error :messages="$errors->get('procedure')" class="mt-1" />
+            </div>
+
+            {{-- 備考を編集 --}}
+            <div class="mb-4">
+                <label for="comment" class="block">名前</label>
+                <textarea
+                    id="comment"
+                    name="comment"
+                    class="w-full border px-2 py-1"
+                    rows="4"
+                >{{ old('comment') }}</textarea>
+                <x-input-error :messages="$errors->get('comment')" class="mt-1" />
+            </div>
+
             <button type="submit" class="btn-primary">保存する</button>
         </form>
     </div>
