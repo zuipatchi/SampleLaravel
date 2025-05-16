@@ -35,7 +35,7 @@ class TaskController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => 'required|exists:mst_category,id',
             'procedure' => 'nullable|string',
             'comment' => 'nullable|string',
         ]);
@@ -77,7 +77,7 @@ class TaskController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'category_id' => 'required|exists:categories,id',
+            'category_id' => 'required|exists:mst_category,id',
             'procedure' => 'nullable|string',
             'comment' => 'nullable|string',
         ]);
