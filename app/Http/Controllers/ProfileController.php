@@ -9,10 +9,13 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
+/**
+ * ユーザーのプロフィール情報を管理するコントローラー
+ */
 class ProfileController extends Controller
 {
     /**
-     * Display the user's profile form.
+     * ユーザーのプロフィールフォームを表示する
      */
     public function edit(Request $request): View
     {
@@ -22,7 +25,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Update the user's profile information.
+     * ユーザーのプロフィール情報を更新する
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
@@ -38,7 +41,7 @@ class ProfileController extends Controller
     }
 
     /**
-     * Delete the user's account.
+     * ユーザーアカウントを削除する
      */
     public function destroy(Request $request): RedirectResponse
     {

@@ -13,10 +13,19 @@ use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
 
+/**
+ * 新しいパスワード設定機能のコントローラー
+ *
+ * パスワードリセットリンクからアクセスしたユーザーに対して
+ * パスワード再設定フォームの表示および新パスワードの保存処理を担当します。
+ */
 class NewPasswordController extends Controller
 {
     /**
-     * Display the password reset view.
+     * パスワードリセットフォームを表示する
+     *
+     * @param  Request $request リクエストインスタンス（token, email を含む）
+     * @return View             reset-password ビュー
      */
     public function create(Request $request): View
     {
@@ -24,39 +33,46 @@ class NewPasswordController extends Controller
     }
 
     /**
-     * Handle an incoming new password request.
+     * 新しいパスワードを検証・保存する
      *
-     * @throws \Illuminate\Validation\ValidationException
+     * @param  Request           $request HTTPリクエスト
+     * @return RedirectResponse リダイレクトレスポンス
+     *
+     * @throws \Illuminate\Validation\ValidationException バリデーションエラー時
      */
     public function store(Request $request): RedirectResponse
     {
+        // リクエストのバリデーション
         $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email'],
+            'token'    => ['required'],
+            'email'    => ['required', 'email'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        // Here we will attempt to reset the user's password. If it is successful we
-        // will update the password on an actual user model and persist it to the
-        // database. Otherwise we will parse the error and return the response.
+        // パスワードリセット処理を実行
         $status = Password::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user) use ($request) {
+                // パスワードをハッシュ化して保存し、リメンバートークンを更新
                 $user->forceFill([
-                    'password' => Hash::make($request->password),
-                    'remember_token' => Str::random(60),
+                    'password'        => Hash::make($request->password),
+                    'remember_token'  => Str::random(60),
                 ])->save();
 
                 event(new PasswordReset($user));
             }
         );
 
-        // If the password was successfully reset, we will redirect the user back to
-        // the application's home authenticated view. If there is an error we can
-        // redirect them back to where they came from with their error message.
-        return $status == Password::PASSWORD_RESET
-                    ? redirect()->route('login')->with('status', __($status))
-                    : back()->withInput($request->only('email'))
-                        ->withErrors(['email' => __($status)]);
+        // リセット成功時はログイン画面へ、失敗時は入力フォームにリダイレクト
+        if ($status === Password::PASSWORD_RESET) {
+            return redirect()
+                ->route('login')
+                ->with('status', __($status));
+        }
+
+        // エラー時はメールアドレス欄だけ再入力させ、エラーメッセージを表示
+        return back()
+            ->withInput($request->only('email'))
+            ->withErrors(['email' => __($status)]);
     }
 }
