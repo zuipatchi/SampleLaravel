@@ -14,7 +14,9 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = Task::latest()->paginate(10);
+        // TODO: ページネーション機能を実装する。現在は全てのタスクを取得している
+        // 自分のタスクだけを表示する
+        $tasks = auth()->user()->tasks()->with('category')->get();
         return view('tasks.index', compact('tasks'));
     }
 
@@ -40,7 +42,9 @@ class TaskController extends Controller
             'comment' => 'nullable|string',
         ]);
 
-        $task = Task::create($data);
+        // ユーザーIDとタスクを紐づけて保存
+        $task = auth()->user()->tasks()->create($data);
+
         if ($data['procedure'] || $data['comment']) {
             $task->detail()->create([
                 'procedure' => $data['procedure'],
