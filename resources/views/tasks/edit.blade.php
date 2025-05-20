@@ -39,7 +39,7 @@
 
             {{-- 手順を編集 --}}
             <div class="mb-4">
-                <label for="procedure" class="block">名前</label>
+                <label for="procedure" class="block">手順</label>
                 <textarea
                     id="procedure"
                     name="procedure"
@@ -51,7 +51,7 @@
 
             {{-- 備考を編集 --}}
             <div class="mb-4">
-                <label for="comment" class="block">名前</label>
+                <label for="comment" class="block">備考</label>
                 <textarea
                     id="comment"
                     name="comment"
