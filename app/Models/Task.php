@@ -25,6 +25,7 @@ class Task extends Model
      */
     public function user()
     {
+        //usersとの逆 1:N リレーションを定義
         return $this->belongsTo(User::class);
     }
 
