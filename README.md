@@ -42,3 +42,9 @@ https://drive.google.com/drive/u/0/folders/1yV0OgWrv8y4uPLx7C61kKnF2G5PwICfE
 - タスク一覧からタスクを登録してみる -> タスク一覧にタスクが表示される
 - タスク一覧に表示されたタスクをクリックしてみる -> タスクの詳細が表示される
 - タスク詳細画面から編集や削除を試してみる
+
+## シーダーを使ってマスタデータを登録する方法
+```
+# docker compose exec web bash
+/var/www/html # php artisan db:seed
+```
