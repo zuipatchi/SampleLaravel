@@ -41,12 +41,11 @@ class TaskController extends Controller
         // ユーザーIDとタスクを紐づけて保存
         $task = auth()->user()->tasks()->create($data);
 
-        if ($data['procedure'] || $data['comment']) {
-            $task->detail()->create([
-                'procedure' => $data['procedure'],
-                'comment'   => $data['comment'],
-            ]);
-        }
+        // タスク詳細はtrn_task_detailに保存
+        $task->detail()->create([
+            'procedure' => $data['procedure'],
+            'comment'   => $data['comment'],
+        ]);
 
         return redirect()->route('tasks.index')
                          ->with('success', 'タスクを作成しました。');
