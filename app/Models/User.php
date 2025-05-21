@@ -45,4 +45,15 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+    
+    /**
+     * このユーザーに紐づくタスクを取得
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function tasks()
+    {
+        // trn_taskと1:Nのリレーションを定義
+        return $this->hasMany(Task::class);
+    }
 }

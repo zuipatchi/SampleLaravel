@@ -17,4 +17,16 @@ class Task extends Model
     {
         return $this->hasOne(TaskDetail::class);
     }
+
+    /**
+     * このタスクが所属するユーザーを取得
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function user()
+    {
+        //usersとの逆 1:N リレーションを定義
+        return $this->belongsTo(User::class);
+    }
+
 }
