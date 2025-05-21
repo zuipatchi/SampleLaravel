@@ -14,9 +14,8 @@ class TaskController extends Controller
      */
     public function index()
     {
-        // TODO: ページネーション機能を実装する。現在は全てのタスクを取得している
-        // 自分のタスクだけを表示する
-        $tasks = auth()->user()->tasks()->with('category')->get();
+        // TODO: ページネーション機能を実装する。1つの画面に表示されるタスクは新しくされたものから順に10個まで
+        $tasks = auth()->user()->tasks()->with('category')->orderBy('created_at', 'desc')->paginate(10);
         return view('tasks.index', compact('tasks'));
     }
 

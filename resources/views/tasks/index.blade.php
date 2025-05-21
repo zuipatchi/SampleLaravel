@@ -31,6 +31,10 @@
                     </div>
                 @endforelse
             </div>
+            {{-- ページネーションリンク --}}
+            <div class="mt-6">
+                {{ $tasks->links() }}
+            </div>
 
         </div>
     </div>
