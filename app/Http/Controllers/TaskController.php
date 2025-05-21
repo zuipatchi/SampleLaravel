@@ -6,6 +6,7 @@ use App\Models\Task;
 use App\Models\Category;
 use App\Models\TaskDetail;
 use Illuminate\Http\Request;
+use App\Http\Requests\StoreTaskRequest;
 
 class TaskController extends Controller
 {
@@ -33,14 +34,9 @@ class TaskController extends Controller
      * 新規保存
      * 保存先テーブルはタスク、タスク詳細
      */
-    public function store(Request $request)
+    public function store(StoreTaskRequest $request)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'category_id' => 'required|exists:mst_category,id',
-            'procedure' => 'nullable|string',
-            'comment' => 'nullable|string',
-        ]);
+        $data = $request->validated();
 
         // ユーザーIDとタスクを紐づけて保存
         $task = auth()->user()->tasks()->create($data);
@@ -53,7 +49,7 @@ class TaskController extends Controller
         }
 
         return redirect()->route('tasks.index')
-                         ->with('success', '記事を作成しました。');
+                         ->with('success', 'タスクを作成しました。');
     }
 
     /**
@@ -77,14 +73,9 @@ class TaskController extends Controller
      * 更新処理
      * 更新対象テーブルはタスク、タスク詳細
      */
-    public function update(Request $request, Task $task)
+    public function update(StoreTaskRequest $request, Task $task)
     {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'category_id' => 'required|exists:mst_category,id',
-            'procedure' => 'nullable|string',
-            'comment' => 'nullable|string',
-        ]);
+        $data = $request->validated();
 
         $task->update($data);
         if ($data['procedure'] || $data['comment']) {
@@ -94,7 +85,7 @@ class TaskController extends Controller
             ]);
         }
         return redirect()->route('tasks.show', $task)
-                         ->with('success', '記事を更新しました。');
+                         ->with('success', 'タスクを更新しました。');
     }
 
     /**
@@ -106,6 +97,6 @@ class TaskController extends Controller
         $task->delete();
         $task->detail()->delete();
         return redirect()->route('tasks.index')
-                         ->with('success', '記事を削除しました。');
+                         ->with('success', 'タスクを削除しました。');
     }
 }
