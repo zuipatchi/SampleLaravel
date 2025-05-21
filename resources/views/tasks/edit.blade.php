@@ -18,7 +18,8 @@
                     class="w-full border px-2 py-1"
                     rows="1"
                     required
-                >{{ old('name') }}</textarea>
+                    maxlength="70"
+                >{{ old('name', $task->name) }}</textarea>
                 <x-input-error :messages="$errors->get('name')" class="mt-1" />
             </div>
 
@@ -29,7 +30,7 @@
                     <option value="">選択してください</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}"
-                            {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                            {{ old('category_id', $task->category_id) == $category->id ? 'selected' : '' }}>
                             {{ $category->name }}
                         </option>
                     @endforeach
@@ -45,7 +46,8 @@
                     name="procedure"
                     class="w-full border px-2 py-1"
                     rows="6"
-                >{{ old('procedure') }}</textarea>
+                    maxlength="255"
+                >{{ old('procedure', $task->detail->procedure ?? '') }}</textarea>
                 <x-input-error :messages="$errors->get('procedure')" class="mt-1" />
             </div>
 
@@ -56,8 +58,9 @@
                     id="comment"
                     name="comment"
                     class="w-full border px-2 py-1"
-                    rows="4"
-                >{{ old('comment') }}</textarea>
+                    rows="6"
+                    maxlength="255"
+                >{{ old('comment', $task->detail->comment ?? '') }}</textarea>
                 <x-input-error :messages="$errors->get('comment')" class="mt-1" />
             </div>
 

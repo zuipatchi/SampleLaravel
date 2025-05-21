@@ -17,6 +17,7 @@
                     class="w-full border px-2 py-1"
                     rows="1"
                     required
+                    maxlength="70"
                 >{{ old('name') }}</textarea>
                 <x-input-error :messages="$errors->get('name')" class="mt-1" />
             </div>
@@ -44,6 +45,7 @@
                     name="procedure"
                     class="w-full border px-2 py-1"
                     rows="6"
+                    maxlength="255"
                 >{{ old('procedure') }}</textarea>
                 <x-input-error :messages="$errors->get('procedure')" class="mt-1" />
             </div>
@@ -55,7 +57,8 @@
                     id="comment"
                     name="comment"
                     class="w-full border px-2 py-1"
-                    rows="4"
+                    rows="6"
+                    maxlength="255"
                 >{{ old('comment') }}</textarea>
                 <x-input-error :messages="$errors->get('comment')" class="mt-1" />
             </div>
