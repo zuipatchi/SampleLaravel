@@ -34,9 +34,6 @@ DBも自動にマイグレーションが実行される。
 /var/www/html # php artisan config:clear && php artisan cache:clear && php artisan view:clear
 ```
 
-## 基本設計
-https://drive.google.com/drive/u/0/folders/1yV0OgWrv8y4uPLx7C61kKnF2G5PwICfE
-
 ## 使い方
 - ユーザー登録をしてログインする
 - タスク一覧からタスクを登録してみる -> タスク一覧にタスクが表示される
